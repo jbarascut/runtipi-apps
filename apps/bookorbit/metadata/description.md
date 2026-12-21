@@ -1,0 +1,1 @@
+Déploiement auto-hébergé de BookOrbit avec base PostgreSQL + pgvector et montage du stockage NAS.

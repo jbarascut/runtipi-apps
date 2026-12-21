@@ -1,6 +1,6 @@
 services:
   bookorbit:
-    image: ${APP_IMAGE}
+    image: ghcr.io/bookorbit/bookorbit:3.5.0
     restart: unless-stopped
     depends_on:
       bookorbit-db:
@@ -19,9 +19,7 @@ services:
       - CLIENT_URL=${APP_PROTOCOL:-http}://${APP_DOMAIN}
     volumes:
       - ${APP_DATA_DIR}/data/app:/data
-      # Adapte le chemin vers ta bibliothèque de livres (ro si partagée en lecture seule)
-      - /chemin/vers/tes/livres:/books
-      - /chemin/vers/bookdock:/bookorbit-bookdock
+      - /srv/dev-disk-by-uuid-4575b00c-05a0-4f00-b16a-a8c1c0ea6928/nas:/nas
     x-runtipi:
       is_main: true
       internal_port: 3000
