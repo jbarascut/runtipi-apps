@@ -1,0 +1,47 @@
+services:
+  bookorbit:
+    image: ${APP_IMAGE}
+    restart: unless-stopped
+    depends_on:
+      bookorbit-db:
+        condition: service_healthy
+    environment:
+      - NODE_ENV=production
+      - POSTGRES_HOST=bookorbit-db
+      - POSTGRES_PORT=5432
+      - POSTGRES_USER=bookorbit
+      - POSTGRES_PASSWORD=${BOOKORBIT_DB_PASSWORD}
+      - POSTGRES_DB=bookorbit
+      - JWT_SECRET=${BOOKORBIT_JWT_SECRET}
+      - SETUP_BOOTSTRAP_TOKEN=${BOOKORBIT_BOOTSTRAP_TOKEN}
+      - BOOK_REQUEST_ENCRYPTION_KEY=${BOOKORBIT_REQUEST_ENCRYPTION_KEY}
+      - APP_URL=${APP_PROTOCOL:-http}://${APP_DOMAIN}
+      - CLIENT_URL=${APP_PROTOCOL:-http}://${APP_DOMAIN}
+    volumes:
+      - ${APP_DATA_DIR}/data/app:/data
+      # Adapte le chemin vers ta bibliothèque de livres (ro si partagée en lecture seule)
+      - /chemin/vers/tes/livres:/books
+      - /chemin/vers/bookdock:/bookorbit-bookdock
+    x-runtipi:
+      is_main: true
+      internal_port: 3000
+
+  bookorbit-db:
+    image: pgvector/pgvector:pg18-trixie
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=bookorbit
+      - POSTGRES_PASSWORD=${BOOKORBIT_DB_PASSWORD}
+      - POSTGRES_DB=bookorbit
+      - PGDATA=/var/lib/postgresql/data/pgdata
+    volumes:
+      - ${APP_DATA_DIR}/data/postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bookorbit -d bookorbit"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+x-runtipi:
+  schema_version: 2

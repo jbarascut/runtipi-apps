@@ -1,0 +1,42 @@
+{
+  "$schema": "../schema.json",
+  "name": "BookOrbit",
+  "id": "bookorbit",
+  "available": true,
+  "short_desc": "Bibliothèque auto-hébergée pour ebooks, PDF, audiobooks et comics",
+  "author": "bookorbit",
+  "port": 3000,
+  "categories": ["media", "books"],
+  "description": "Plateforme de lecture auto-hébergée avec synchronisation KOReader/Kobo.",
+  "tipi_version": 1,
+  "version": "latest",
+  "source": "https://github.com/bookorbit/bookorbit",
+  "exposable": true,
+  "dynamic_config": true,
+  "form_fields": [
+    {
+      "type": "random",
+      "label": "Postgres Password",
+      "min": 32,
+      "env_variable": "BOOKORBIT_DB_PASSWORD"
+    },
+    {
+      "type": "random",
+      "label": "JWT Secret",
+      "min": 32,
+      "env_variable": "BOOKORBIT_JWT_SECRET"
+    },
+    {
+      "type": "random",
+      "label": "Setup Bootstrap Token",
+      "min": 16,
+      "env_variable": "BOOKORBIT_BOOTSTRAP_TOKEN"
+    },
+    {
+      "type": "password",
+      "label": "BOOK_REQUEST_ENCRYPTION_KEY (openssl rand -hex 32)",
+      "required": true,
+      "env_variable": "BOOKORBIT_REQUEST_ENCRYPTION_KEY"
+    }
+  ]
+}
