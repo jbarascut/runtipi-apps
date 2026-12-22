@@ -8,13 +8,13 @@
   "port": 3000,
   "categories": ["media"],
   "description": "Plateforme de lecture auto-hébergée avec gestion des demandes, OPDS et synchronisation.",
-  "tipi_version": 2,
-  "version": "3.13.0",
+  "tipi_version": 5,
+  "version": "5",
   "source": "https://github.com/bookorbit/bookorbit",
   "exposable": true,
   "dynamic_config": true,
   "created_at": 1760000000000,
-  "updated_at": 1766396160000,
+  "updated_at": 1797976788000,
   "form_fields": [
     {
       "type": "random",
@@ -39,6 +39,12 @@
       "label": "BOOK_REQUEST_ENCRYPTION_KEY (openssl rand -hex 32)",
       "required": true,
       "env_variable": "BOOKORBIT_REQUEST_ENCRYPTION_KEY"
+    },
+    {
+      "type": "password",
+      "label": "AI_ENCRYPTION_KEY (openssl rand -hex 32)",
+      "required": false,
+      "env_variable": "AI_ENCRYPTION_KEY"
     }
   ]
 }
