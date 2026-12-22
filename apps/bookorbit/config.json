@@ -8,11 +8,13 @@
   "port": 3000,
   "categories": ["media"],
   "description": "Plateforme de lecture auto-hébergée avec gestion des demandes, OPDS et synchronisation.",
-  "tipi_version": 1,
-  "version": "3.5.0",
+  "tipi_version": 2,
+  "version": "3.13.0",
   "source": "https://github.com/bookorbit/bookorbit",
   "exposable": true,
   "dynamic_config": true,
+  "created_at": 1760000000000,
+  "updated_at": 1766396160000,
   "form_fields": [
     {
       "type": "random",
