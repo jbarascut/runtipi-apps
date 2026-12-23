@@ -42,5 +42,9 @@ services:
       retries: 10
       start_period: 20s
 
+  bnf:
+    image: ghcr.io/bookorbit/bnf-provider:0.1.1
+    restart: unless-stopped
+
 x-runtipi:
   schema_version: 2
